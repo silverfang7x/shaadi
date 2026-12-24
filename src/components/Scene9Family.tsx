@@ -94,6 +94,7 @@ export function Scene9Family() {
           <img src="/art/lotus-cutout.webp" alt="" className="s9-corner s9-corner--br" loading="lazy" aria-hidden="true" />
 
           <p className="s9-heading">{CONTENT.welcome.heading}</p>
+          <span className="s9-heading-rule" aria-hidden="true" />
 
           <ul className="s9-hosts">
             {CONTENT.welcome.hosts.map((host) => (
@@ -111,6 +112,7 @@ export function Scene9Family() {
           </div>
 
           <p className="s9-heading">{CONTENT.awaiting.heading}</p>
+          <span className="s9-heading-rule" aria-hidden="true" />
           <LineReveal type="lines" className="s9-awaiting">
             {CONTENT.awaiting.text}
           </LineReveal>

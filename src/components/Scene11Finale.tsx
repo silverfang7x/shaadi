@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-import { CONTENT } from '../content';
 import { gsap, prefersReducedMotion } from '../motion/gsapSetup';
 
 interface FloatingDiya {
@@ -71,11 +70,12 @@ export function Scene11Finale({ onWatchAgain }: { onWatchAgain: () => void }) {
       setDiyaCount(seeds.length);
     }
 
-    const fireflies = Array.from({ length: 12 }, (_, i) => ({
+    const sunMotes = Array.from({ length: 14 }, (_, i) => ({
       x: Math.random() * width,
-      y: Math.random() * height * 0.72,
-      phase: i * 0.9,
-      r: 1.1 + Math.random() * 1.4,
+      y: Math.random() * height * 0.85,
+      phase: i * 0.85,
+      r: 1.0 + Math.random() * 1.5,
+      isPetal: i % 4 === 0,
     }));
 
     const io = new IntersectionObserver(
@@ -94,67 +94,123 @@ export function Scene11Finale({ onWatchAgain }: { onWatchAgain: () => void }) {
       t += 0.025;
       ctx.clearRect(0, 0, width, height);
 
-      // Gentle drifting golden fireflies
+      // Subtle daytime sunlight shimmer ribbons across the pond surface
       if (!reduced) {
-        for (const f of fireflies) {
-          const fx = f.x + Math.sin(t * 0.5 + f.phase) * 18;
-          const fy = f.y + Math.cos(t * 0.35 + f.phase) * 10;
-          const a = 0.25 + (Math.sin(t * 1.4 + f.phase) * 0.5 + 0.5) * 0.55;
-          ctx.fillStyle = `rgba(246, 231, 196, ${a.toFixed(2)})`;
-          ctx.beginPath();
-          ctx.arc(fx, fy, f.r, 0, Math.PI * 2);
-          ctx.fill();
+        for (let r = 0; r < 6; r++) {
+          const sy = height * (0.14 + r * 0.14);
+          const sx = width * 0.5 + Math.sin(t * 0.65 + r * 1.3) * (width * 0.18);
+          const sw = 44 + (r % 3) * 28;
+          const sa = 0.08 + (Math.sin(t * 1.2 + r * 1.7) * 0.5 + 0.5) * 0.14;
+          const sgrad = ctx.createLinearGradient(sx - sw, sy, sx + sw, sy);
+          sgrad.addColorStop(0, 'rgba(255, 250, 232, 0)');
+          sgrad.addColorStop(0.5, `rgba(255, 250, 232, ${sa.toFixed(3)})`);
+          sgrad.addColorStop(1, 'rgba(255, 250, 232, 0)');
+          ctx.fillStyle = sgrad;
+          ctx.fillRect(sx - sw, sy, sw * 2, 2.2);
+        }
+
+        // Gentle warm sunlit dust motes & drifting blush lotus petals
+        for (const m of sunMotes) {
+          const mx = m.x + Math.sin(t * 0.45 + m.phase) * 18;
+          const my = m.y + Math.cos(t * 0.32 + m.phase) * 9;
+          if (m.isPetal) {
+            ctx.save();
+            ctx.translate(mx, my);
+            ctx.rotate(Math.sin(t * 0.7 + m.phase) * 0.5);
+            ctx.fillStyle = 'rgba(217, 146, 155, 0.48)';
+            ctx.beginPath();
+            ctx.ellipse(0, 0, 4.2, 2.1, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          } else {
+            const a = 0.22 + (Math.sin(t * 1.3 + m.phase) * 0.5 + 0.5) * 0.42;
+            ctx.fillStyle = `rgba(255, 248, 224, ${a.toFixed(2)})`;
+            ctx.beginPath();
+            ctx.arc(mx, my, m.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
         }
       }
 
-      // Draw floating brass diyas drifting slowly toward distant Taj horizon
+      // Draw luminous floating brass diyas drifting naturally across the pond
       const list = diyasRef.current;
       for (let i = 0; i < list.length; i++) {
         const d = list[i];
         if (!reduced) {
           d.y = Math.max(height * 0.14, d.y - d.vy);
-          d.x += Math.sin(t * 0.6 + d.driftPhase) * 0.12;
+          d.x += Math.sin(t * 0.55 + d.driftPhase) * 0.14;
           d.rippleAge += 0.016;
-          // Perspective shrink as diya drifts toward Taj
-          d.scale = 0.45 + 0.65 * Math.min(1, d.y / height);
-        }
-
-        // Expanding concentric water ripple rings
-        if (d.rippleAge < 3.2) {
-          const r1 = 8 + d.rippleAge * 18;
-          const alpha = Math.max(0, 0.55 * (1 - d.rippleAge / 3.2));
-          ctx.strokeStyle = `rgba(246, 231, 196, ${alpha.toFixed(2)})`;
-          ctx.lineWidth = 0.9;
-          ctx.beginPath();
-          ctx.ellipse(d.x, d.y + 3 * d.scale, r1, r1 * 0.32, 0, 0, Math.PI * 2);
-          ctx.stroke();
+          // Perspective shrink as diya drifts toward distant Taj
+          d.scale = 0.48 + 0.62 * Math.min(1, d.y / height);
         }
 
         const s = d.scale;
-        const flick = reduced ? 1 : 0.88 + Math.sin(t * 5.2 + d.flickerPhase) * 0.14;
+        const bob = reduced ? 0 : Math.sin(t * 1.8 + d.driftPhase) * 1.2;
+        const dy = d.y + bob;
+        const flick = reduced ? 1 : 0.9 + Math.sin(t * 5.0 + d.flickerPhase) * 0.12;
 
-        // Warm water glow halo
-        const glow = ctx.createRadialGradient(d.x, d.y - 3 * s, 1, d.x, d.y - 3 * s, 20 * s * flick);
-        glow.addColorStop(0, 'rgba(255, 240, 188, 0.68)');
-        glow.addColorStop(0.45, 'rgba(168, 132, 63, 0.25)');
+        // Smooth expanding golden ripple rings
+        if (d.rippleAge < 3.6) {
+          const r1 = 9 + d.rippleAge * 20;
+          const alpha = Math.max(0, 0.58 * (1 - d.rippleAge / 3.6));
+          ctx.strokeStyle = `rgba(246, 223, 160, ${alpha.toFixed(2)})`;
+          ctx.lineWidth = 1.05;
+          ctx.beginPath();
+          ctx.ellipse(d.x, dy + 3.5 * s, r1, r1 * 0.3, 0, 0, Math.PI * 2);
+          ctx.stroke();
+
+          if (d.rippleAge > 0.45) {
+            const r2 = 6 + (d.rippleAge - 0.45) * 15;
+            const alpha2 = Math.max(0, 0.34 * (1 - d.rippleAge / 3.6));
+            ctx.strokeStyle = `rgba(255, 245, 210, ${alpha2.toFixed(2)})`;
+            ctx.lineWidth = 0.75;
+            ctx.beginPath();
+            ctx.ellipse(d.x, dy + 3.5 * s, r2, r2 * 0.3, 0, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+        }
+
+        // Subtle shimmering inverted water reflection beneath each diya
+        const refGrad = ctx.createRadialGradient(d.x, dy + 10 * s, 1, d.x, dy + 12 * s, 14 * s * flick);
+        refGrad.addColorStop(0, 'rgba(255, 232, 168, 0.45)');
+        refGrad.addColorStop(1, 'rgba(255, 232, 168, 0)');
+        ctx.fillStyle = refGrad;
+        ctx.beginPath();
+        ctx.ellipse(d.x, dy + 10 * s, 10 * s * flick, 14 * s, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Warm golden radial flame glow
+        const glow = ctx.createRadialGradient(d.x, dy - 3 * s, 1, d.x, dy - 3 * s, 24 * s * flick);
+        glow.addColorStop(0, 'rgba(255, 244, 198, 0.78)');
+        glow.addColorStop(0.4, 'rgba(218, 174, 82, 0.32)');
         glow.addColorStop(1, 'rgba(168, 132, 63, 0)');
         ctx.fillStyle = glow;
         ctx.beginPath();
-        ctx.arc(d.x, d.y - 3 * s, 20 * s * flick, 0, Math.PI * 2);
+        ctx.arc(d.x, dy - 3 * s, 24 * s * flick, 0, Math.PI * 2);
         ctx.fill();
 
-        // Brass diya saucer
+        // Brass diya saucer with soft highlight rim
         ctx.fillStyle = '#A8843F';
         ctx.beginPath();
-        ctx.ellipse(d.x, d.y + 2 * s, 7.5 * s, 3.2 * s, 0, 0, Math.PI * 2);
+        ctx.ellipse(d.x, dy + 2 * s, 8 * s, 3.4 * s, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(255, 244, 210, 0.65)';
+        ctx.lineWidth = 0.7;
+        ctx.stroke();
+
+        // Flame outer amber teardrop & warm cream core
+        ctx.fillStyle = '#F2C15A';
+        ctx.beginPath();
+        ctx.moveTo(d.x, dy - 10 * s * flick);
+        ctx.quadraticCurveTo(d.x + 3.6 * s, dy - 1 * s, d.x, dy + 1.2 * s);
+        ctx.quadraticCurveTo(d.x - 3.6 * s, dy - 1 * s, d.x, dy - 10 * s * flick);
         ctx.fill();
 
-        // Flame teardrop
-        ctx.fillStyle = '#FFF5D0';
+        ctx.fillStyle = '#FFF9E0';
         ctx.beginPath();
-        ctx.moveTo(d.x, d.y - 9 * s * flick);
-        ctx.quadraticCurveTo(d.x + 3.2 * s, d.y - 1 * s, d.x, d.y + 1 * s);
-        ctx.quadraticCurveTo(d.x - 3.2 * s, d.y - 1 * s, d.x, d.y - 9 * s * flick);
+        ctx.moveTo(d.x, dy - 7 * s * flick);
+        ctx.quadraticCurveTo(d.x + 1.8 * s, dy - 1 * s, d.x, dy + 0.6 * s);
+        ctx.quadraticCurveTo(d.x - 1.8 * s, dy - 1 * s, d.x, dy - 7 * s * flick);
         ctx.fill();
       }
     };
@@ -193,7 +249,7 @@ export function Scene11Finale({ onWatchAgain }: { onWatchAgain: () => void }) {
 
   return (
     <section ref={sectionRef} className="s11-scene" aria-label="Moonlit Pond Finale">
-      {/* Bright daytime Taj & turquoise lotus pond plate */}
+      {/* Bright daytime Taj & turquoise lotus pond plate with soft feathered top & bottom edges */}
       <div className="s11-plate plate-9-16">
         <img
           src="/art/day-taj-pond.webp"
@@ -201,6 +257,8 @@ export function Scene11Finale({ onWatchAgain }: { onWatchAgain: () => void }) {
           className="plate-img"
           loading="lazy"
         />
+        <div className="s11-edge-feather s11-edge-feather--top" aria-hidden="true" />
+        <div className="s11-edge-feather s11-edge-feather--bottom" aria-hidden="true" />
 
         {/* Interactive diya canvas positioned strictly over the pond area (top: 56% -> bottom) */}
         <div
@@ -238,16 +296,10 @@ export function Scene11Finale({ onWatchAgain }: { onWatchAgain: () => void }) {
         </div>
       </div>
 
-      {/* Special Request, Sign-Off, Couple Names, Date & Watch again on ivory panel BELOW pond */}
+      {/* Graceful compact closing sign-off below the pond */}
       <div className="s11-closing-ivory">
-        <p className="s11-heading">{CONTENT.specialRequest.heading}</p>
-        <p className="s11-request">{CONTENT.specialRequest.text}</p>
-
-        <div className="s11-rule" aria-hidden="true" />
-
-        <p className="s11-signoff">{CONTENT.signOff}</p>
-        <p className="s11-names">{CONTENT.gate.coupleNames}</p>
-        <p className="s11-date">{CONTENT.programme.date}</p>
+        <p className="s11-signoff">With warm regards,</p>
+        <p className="s11-names">Sharma Family</p>
 
         <button type="button" className="s11-replay-btn" onClick={onWatchAgain}>
           Watch again

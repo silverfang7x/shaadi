@@ -58,8 +58,8 @@ export function Scene7Programme({ onVolumeChange }: { onVolumeChange: (v: number
   );
 
   return (
-    <section ref={sectionRef} className="s7-one-screen" aria-label="Auspicious Programme">
-      {/* Painted inlaid marble floral frame background (toran/bells removed so heading stays clear) */}
+    <section ref={sectionRef} className="s7-one-screen melt-both" aria-label="Wedding Programme">
+      {/* Painted inlaid marble floral frame background */}
       <img
         src="/assets/scenes/s6-marble-inlay.webp"
         alt=""
@@ -70,7 +70,6 @@ export function Scene7Programme({ onVolumeChange }: { onVolumeChange: (v: number
 
       <div className="s7-grid">
         <header className="s7-head">
-          <p className="s7-heading">{CONTENT.programme.heading}</p>
           <p className="s7-date">{CONTENT.programme.date}</p>
         </header>
 

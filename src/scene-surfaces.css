@@ -8,7 +8,7 @@
 .engine-content {
   position: relative;
   z-index: auto;
-  padding-left: 28px;
+  padding-left: 0;
   padding-right: 0;
   width: 100%;
   overflow-x: clip;
@@ -24,9 +24,9 @@
   z-index: 1 !important;
 }
 
-/* Keep GutterVine quiet at edge, mute button safely inside viewport */
+/* Keep symmetrical floating GutterVines cleanly above full-width artwork */
 .gutter-vine {
-  z-index: 6;
+  z-index: 16;
 }
 
 .brass-mute-btn {
@@ -60,27 +60,20 @@
   overflow-wrap: break-word;
 }
 
-/* Consistent 24px horizontal breathing margin inside phone column */
-.s2-sticky,
-.s3-scene,
-.s4-sticky,
-.s5-sticky,
-.s6-scene,
+/* Full-bleed edge-to-edge scenes start strictly flush at left: 0, width: 100% */
 .s7-header,
 .s7-baraat-sticky,
 .s7-feast,
 .s7-vidaai,
-.s8-scene,
-.s9-scene,
 .s10-sticky {
   padding-left: 24px;
   padding-right: 24px;
 }
 
-/* Ensure S1 spans full width cleanly without horizontal overflow */
+/* Ensure S1 spans full width cleanly flush at left: 0 */
 .s1-track {
-  margin-left: -28px;
-  width: calc(100% + 28px);
+  margin-left: 0;
+  width: 100%;
 }
 
 .s1-sticky {

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { AudioMuteButton, useAmbientAudio } from './audio/AmbientAudio';
+import { GutterVine } from './components/GutterVine';
 import { Scene0Gate } from './components/Scene0Gate';
 import { Scene1Hero } from './components/Scene1Hero';
 import { Scene2Invocation } from './components/Scene2Invocation';
@@ -8,7 +9,6 @@ import { Scene4Couple } from './components/Scene4Couple';
 import { Scene6Date } from './components/Scene6Date';
 import { Scene7Programme } from './components/Scene7Programme';
 import { Scene8Venue } from './components/Scene8Venue';
-import { Scene9Family } from './components/Scene9Family';
 import { Scene11Finale } from './components/Scene11Finale';
 import { ScrollTrigger } from './motion/gsapSetup';
 import { PetalField } from './motion/primitives';
@@ -53,9 +53,9 @@ export default function App() {
           {/* Canvas lotus petal field: max 12 petals, strictly BEHIND text */}
           <PetalField count={12} />
 
-          {/* Matching painted floral vines on BOTH left & right edges, 24px wide, scrolling with page */}
-          <div className="page-vine page-vine--left" aria-hidden="true" />
-          <div className="page-vine page-vine--right" aria-hidden="true" />
+          {/* Symmetrical floating pietra dura SVG scroll vines on BOTH left & right edges */}
+          <GutterVine side="left" />
+          <GutterVine side="right" />
 
           <div className="engine-content">
             <Scene1Hero revealed={heroRevealed} unlocked={unlocked} />
@@ -65,7 +65,6 @@ export default function App() {
             <Scene6Date />
             <Scene7Programme onVolumeChange={setVolume} />
             <Scene8Venue />
-            <Scene9Family />
             <Scene11Finale onWatchAgain={handleWatchAgain} />
           </div>
         </main>

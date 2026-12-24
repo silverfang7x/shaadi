@@ -1,57 +1,91 @@
 import { useRef, useState } from 'react';
 import { CONTENT } from '../content';
-import { LineReveal } from '../motion/primitives';
 
-const MAP_EMBED_URL = 'https://maps.google.com/maps?q=Taj+Khema,+Tajganj,+Agra&output=embed';
-const MAP_OPEN_URL = 'https://www.google.com/maps/search/?api=1&query=Taj+Khema+Tajganj+Agra';
+function PinIcon() {
+  return (
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path
+        d="M12 2.5C8.4 2.5 5.5 5.4 5.5 9c0 4.8 6.5 12.2 6.5 12.2s6.5-7.4 6.5-12.2c0-3.6-2.9-6.5-6.5-6.5Z"
+        stroke="#A8843F"
+        strokeWidth="1.5"
+        fill="#F7F2E7"
+      />
+      <circle cx="12" cy="9" r="2.3" fill="#A8843F" />
+    </svg>
+  );
+}
 
 /**
- * S8 — Seamless daytime Venue section:
- * Sunlit Taj Mahal plate -> "Taj Khema" & address on warm ivory ->
- * live Google Map inside a carved arch frame (tap to unlock scroll).
+ * S8 — Redesigned Venue & Guest Parking section (3 clear vertical zones):
+ * - TOP ZONE: Open pale sky ABOVE the Taj dome (VENUE, Taj Khema, address)
+ * - MIDDLE ZONE: Unobstructed sunlit Taj Mahal architecture
+ * - LOWER ZONE: Over the reflecting pool & lotuses (Parking note, frosted-cover map, directions button)
  */
 export function Scene8Venue() {
   const sectionRef = useRef<HTMLElement>(null);
   const [exploring, setExploring] = useState(false);
 
   return (
-    <section ref={sectionRef} className="s8-scene" aria-label="Venue">
-      {/* Bright daytime Taj Mahal plate */}
-      <div className="s8-plate plate-9-16">
-        <img
-          src="/art/day-taj-pond.webp"
-          alt="Sunlit Taj Mahal reflected in a turquoise lotus pond"
-          className="plate-img"
-          loading="lazy"
-        />
-        <div className="s8-bottom-ivory-fade" aria-hidden="true" />
-      </div>
+    <section ref={sectionRef} className="s8-scene melt-both" aria-label="Venue and Parking Directions">
+      <img
+        src="/art/day-taj-pond.webp"
+        alt="Sunlit Taj Mahal reflected in a turquoise lotus pond"
+        className="s8-bg-img"
+        loading="lazy"
+      />
 
-      {/* Taj Khema, address, carved-arch mini map & Maps button on seamless ivory */}
-      <div className="s8-ivory-body">
+      {/* Soft top-down mist gradient behind upper-sky venue header */}
+      <div className="s8-sky-scrim" aria-hidden="true" />
+      {/* Soft bottom mist gradient behind lower-pool parking & map controls */}
+      <div className="s8-water-scrim" aria-hidden="true" />
+
+      {/* 1. TOP ZONE — Open sky above the Taj Mahal dome */}
+      <header className="s8-zone-top">
         <p className="s8-eyebrow">{CONTENT.venue.heading}</p>
         <h2 className="s8-venue-name">{CONTENT.venue.name}</h2>
-        <LineReveal type="lines" className="s8-address">
-          {CONTENT.venue.address}
-        </LineReveal>
+        <p className="s8-address">{CONTENT.venue.address}</p>
+      </header>
 
-        <div className="s8-map-arch-frame">
-          <div className="s8-map-arch-inner">
+      {/* 2. MIDDLE ZONE — Unobstructed Taj Mahal dome, minarets & facade */}
+      <div className="s8-zone-middle" aria-hidden="true" />
+
+      {/* 3. LOWER ZONE — Over the reflecting pool & lotuses */}
+      <div className="s8-zone-bottom">
+        <div className="s8-parking-plaque">
+          <p className="s8-parking-label">{CONTENT.venue.parkingHeading}</p>
+          <p className="s8-parking-note">{CONTENT.venue.parkingNote}</p>
+        </div>
+
+        <div className="s8-map-frame">
+          <div className="s8-map-inner">
             <iframe
-              src={MAP_EMBED_URL}
-              title="Taj Khema location map"
+              src={CONTENT.venue.mapEmbedUrl}
+              title="Taj Khema guest parking map"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
               className="s8-map-iframe"
               style={{ pointerEvents: exploring ? 'auto' : 'none' }}
             />
-            {!exploring && (
+
+            <button
+              type="button"
+              className={`s8-explore-cover ${exploring ? 'is-unlocked' : ''}`}
+              onClick={() => setExploring(true)}
+              aria-hidden={exploring}
+              tabIndex={exploring ? -1 : 0}
+            >
+              <PinIcon />
+              <span className="s8-cover-title">Taj Khema Guest Parking</span>
+              <span className="s8-explore-pill">Tap to explore map</span>
+            </button>
+
+            {exploring && (
               <button
                 type="button"
-                className="s8-explore-cover"
-                onClick={() => setExploring(true)}
+                className="s8-lock-pill"
+                onClick={() => setExploring(false)}
               >
-                <span>Tap to explore map</span>
+                Lock map
               </button>
             )}
           </div>
@@ -59,11 +93,11 @@ export function Scene8Venue() {
 
         <a
           className="s8-maps-btn"
-          href={MAP_OPEN_URL}
+          href={CONTENT.venue.mapUrl}
           target="_blank"
           rel="noopener noreferrer"
         >
-          Open in Google Maps
+          GET DIRECTIONS TO PARKING
         </a>
       </div>
     </section>

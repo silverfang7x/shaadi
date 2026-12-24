@@ -17,7 +17,7 @@ function decodeImage(src: string): Promise<void> {
     img.src = src;
     if (img.complete) {
       if (typeof img.decode === 'function') {
-        img.decode().catch(() => {}).finally(resolve);
+        img.decode().catch(() => { }).finally(resolve);
       } else {
         resolve();
       }
@@ -25,7 +25,7 @@ function decodeImage(src: string): Promise<void> {
     }
     img.onload = () => {
       if (typeof img.decode === 'function') {
-        img.decode().catch(() => {}).finally(resolve);
+        img.decode().catch(() => { }).finally(resolve);
       } else {
         resolve();
       }
@@ -414,6 +414,9 @@ export function Scene0Gate({
             <div className="gate-sheen" />
             <div ref={rightShadeRef} className="gate-door-shade" />
           </div>
+          {/* Subtle idle vertical door-seam crease shadow & warm dawn glow */}
+          <div className="gate-seam-shadow" aria-hidden="true" />
+          <div className="gate-seam-idle-glow" aria-hidden="true" />
           {/* Door seam light beam (0.4s) */}
           <div ref={seamRef} className="gate-seam-light" />
         </div>
@@ -475,13 +478,32 @@ export function Scene0Gate({
           </div>
         </div>
 
-        {/* LAYER 6: Circular Marble Medallion (Stitch 1a) — low-centre */}
+        {/* LAYER 6: Carved Makrana Marble Seal Medallion — low-centre */}
         <div className="gate-medallion-anchor">
           <div ref={rippleRef} className="gate-ripple-ring" aria-hidden="true" />
           <div ref={medallionRef} className="gate-medallion">
+            {/* Ultra-faint organic Makrana marble veining overlay */}
+            <svg className="gate-medallion-vein" viewBox="0 0 180 180" aria-hidden="true">
+              <filter id="makranaVein" x="0%" y="0%" width="100%" height="100%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.022 0.055" numOctaves="3" seed="7" result="noise" />
+                <feColorMatrix
+                  type="matrix"
+                  values="0 0 0 0 0.56  0 0 0 0 0.49  0 0 0 0 0.36  0 0 0 0.16 0"
+                />
+              </filter>
+              <circle cx="90" cy="90" r="90" filter="url(#makranaVein)" />
+            </svg>
             <span className="gate-medallion-ring" aria-hidden="true" />
-            <span className="gate-medallion-names">{CONTENT.gate.coupleNames}</span>
-            <span className="gate-medallion-rule" aria-hidden="true" />
+            <div className="gate-medallion-names-stack">
+              <span className="gate-medallion-name">{CONTENT.bride.firstName}</span>
+              <span className="gate-medallion-amp" aria-hidden="true">&amp;</span>
+              <span className="gate-medallion-name">{CONTENT.groom.firstName}</span>
+            </div>
+            <div className="gate-medallion-rule-wrap" aria-hidden="true">
+              <span className="gate-medallion-rule" />
+              <span className="gate-medallion-diamond" />
+              <span className="gate-medallion-rule" />
+            </div>
             <span className="gate-medallion-tap">
               {ready ? CONTENT.gate.tapPrompt : ''}
             </span>

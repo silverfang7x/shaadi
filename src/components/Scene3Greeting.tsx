@@ -38,7 +38,7 @@ export function Scene3Greeting() {
   );
 
   return (
-    <section ref={sectionRef} className="s3-scene" aria-label="Greeting and Blessings">
+    <section ref={sectionRef} className="s3-scene melt-both" aria-label="Greeting and Blessings">
       {/* Continuous slim flower vines on both edges */}
       <div className="s3-vine s3-vine--left" aria-hidden="true" />
       <div className="s3-vine s3-vine--right" aria-hidden="true" />

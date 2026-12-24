@@ -59,28 +59,38 @@
   opacity: 0;
 }
 
-/* Reserved 28px left gutter inlay vine */
+/* Symmetrical floating pietra dura SVG scroll vines on BOTH left & right edges */
 .gutter-vine {
   position: fixed;
   top: 0;
   bottom: 0;
-  left: max(0px, calc(50% - var(--phone-max) / 2));
-  width: 28px;
+  width: 22px;
   pointer-events: none;
-  z-index: 6;
+  z-index: 16;
+  opacity: 0.72;
+  filter: drop-shadow(0 0 2px rgba(247, 242, 231, 0.7));
 }
 
-.gutter-vine>svg:first-child {
-  width: 28px;
+.gutter-vine--left {
+  left: calc(max(0px, 50% - var(--phone-max) / 2) + 4px);
+}
+
+.gutter-vine--right {
+  right: calc(max(0px, 50% - var(--phone-max) / 2) + 4px);
+  transform: scaleX(-1);
+}
+
+.gutter-vine > svg:first-child {
+  width: 22px;
   height: 100%;
   display: block;
 }
 
 .gutter-blossom {
   position: absolute;
-  left: 5px;
-  width: 18px;
-  height: 18px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
   transform-origin: center center;
   will-change: transform, opacity;
 }
@@ -98,16 +108,55 @@
   z-index: 1;
 }
 
-/* Content flow respecting reserved 28px left gutter */
+/* Full-width content flow with zero uneven gutter margins */
 .engine-content {
   position: relative;
   z-index: 2;
-  padding-left: 28px;
+  width: 100%;
+  padding-left: 0;
+  padding-right: 0;
 }
 
-/* Shared 120px soft scene blend feather utility */
+.engine-content > * {
+  width: 100%;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+/* Shared seamless melting vertical edge bridges between EVERY slide */
 .scene-blend-top {
   position: relative;
+}
+
+.melt-both,
+.melt-top,
+.melt-bottom {
+  position: relative;
+}
+
+.melt-both::before,
+.melt-top::before,
+.melt-both::after,
+.melt-bottom::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 64px;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.melt-both::before,
+.melt-top::before {
+  top: 0;
+  background: linear-gradient(180deg, #f7f2e7 0%, rgba(247, 242, 231, 0) 100%);
+}
+
+.melt-both::after,
+.melt-bottom::after {
+  bottom: 0;
+  background: linear-gradient(0deg, #f7f2e7 0%, rgba(247, 242, 231, 0) 100%);
 }
 
 /* Display numerals & headings: Cormorant Garamond 600, lining tabular numerals */

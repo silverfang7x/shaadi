@@ -26,8 +26,8 @@
   position: relative;
   width: 100%;
   max-height: 100%;
-  padding: 14% 16px 8%;
-  background-color: rgba(247, 242, 231, 0.8);
+  padding: 20% 24px 9%;
+  background-color: rgba(247, 242, 231, 0.84);
   border: 1px solid rgba(168, 132, 63, 0.88);
   outline: 1px solid rgba(168, 132, 63, 0.58);
   outline-offset: -6px;
@@ -36,7 +36,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2.8cqw;
+  gap: 2.2cqw;
 }
 
 .s9-corner {
@@ -72,12 +72,23 @@
 
 .s9-heading {
   font-family: var(--font-display);
-  font-weight: 600;
-  font-size: max(15px, 3.8cqw);
-  letter-spacing: 0.14em;
+  font-weight: 700;
+  font-size: max(15px, 3.85cqw);
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #1f4a48;
-  line-height: 1.2;
+  color: #936d28;
+  line-height: 1.24;
+  padding: 0 12px;
+  text-wrap: balance;
+}
+
+.s9-heading-rule {
+  display: block;
+  width: 44px;
+  height: 1px;
+  margin-top: -0.6cqw;
+  margin-bottom: 0.6cqw;
+  background: linear-gradient(90deg, transparent, #a8843f, transparent);
 }
 
 .s9-hosts {
@@ -301,12 +312,32 @@
   width: 100%;
 }
 
+.s11-edge-feather {
+  position: absolute;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.s11-edge-feather--top {
+  top: 0;
+  height: 14%;
+  background: linear-gradient(180deg, #f7f2e7 0%, rgba(247, 242, 231, 0) 100%);
+}
+
+.s11-edge-feather--bottom {
+  bottom: 0;
+  height: 18%;
+  background: linear-gradient(0deg, #f7f2e7 0%, rgba(247, 242, 231, 0) 100%);
+}
+
 /* Interactive diya canvas strictly over the pond area (below Taj base ~56%) */
 .s11-pond-interactive {
   position: absolute;
   left: 0;
   right: 0;
-  top: 56%;
+  top: 54%;
   bottom: 0;
   cursor: pointer;
   overflow: hidden;
@@ -328,26 +359,28 @@
   position: relative;
   z-index: 2;
   font-family: var(--font-body);
-  font-size: max(15px, 3.8cqw);
+  font-size: max(14px, 3.5cqw);
   font-style: italic;
-  color: #1f4a48;
-  background: rgba(247, 242, 231, 0.82);
-  padding: 4px 14px;
-  margin-bottom: 12px;
+  color: #f7f2e7;
+  background: rgba(22, 54, 52, 0.86);
+  border: 1px solid rgba(168, 132, 63, 0.82);
+  padding: 6px 16px;
+  margin-bottom: 18px;
   border-radius: 999px;
+  box-shadow: 0 4px 16px rgba(16, 46, 51, 0.28);
   pointer-events: none;
 }
 
-/* Warm ivory closing panel BELOW the pond with deep green text */
+/* Graceful compact warm ivory closing panel BELOW the pond */
 .s11-closing-ivory {
   width: 100%;
-  padding: 40px 28px 56px;
+  padding: 20px 28px 36px;
   background-color: #f7f2e7;
   color: #1f4a48;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 14px;
+  gap: 8px;
   text-align: center;
 }
 

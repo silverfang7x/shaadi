@@ -6,6 +6,7 @@
 .s6-scene {
   position: relative;
   width: 100%;
+  margin-top: -2px;
   text-align: center;
   background-color: #f7f2e7;
 }

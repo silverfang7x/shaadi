@@ -25,8 +25,8 @@ export const CONTENT = {
     name: 'Tashika Pandey',
     firstName: 'Tashika',
     lineage: [
-      'Granddaughter of Smt. Mithlesh Sharma & Late Shri Ramprakash Sharma',
-      'Daughter of Smt. Rajni Sharma & Late Shri Ravindra Sharma',
+      'Granddaughter of Smt. Mithlesh Sharma &\nLate\u00A0Shri Ramprakash Sharma',
+      'Daughter of Smt. Rajni Sharma &\nLate\u00A0Shri Ravindra Sharma',
     ],
     residence: 'Resident of Lohamandi, Agra',
   },
@@ -35,8 +35,8 @@ export const CONTENT = {
     name: 'Kaushal Tiwari',
     firstName: 'Kaushal',
     lineage: [
-      'Grandson of Late Smt. Sushila Devi & Late Shri Kameshwar Prasad Tiwari',
-      'Son of Smt. Pratibha Tiwari & Shri Anil Tiwari',
+      'Grandson of Late\u00A0Smt. Sushila Devi &\nLate\u00A0Shri Kameshwar Prasad Tiwari',
+      'Son of Smt. Pratibha Tiwari &\nShri Anil Tiwari',
     ],
     residence: 'Resident of Shahganj, Agra',
   },
@@ -55,7 +55,7 @@ export const CONTENT = {
         time: '1:00 PM',
       },
       {
-        title: 'Vidaai, the tearful farewell',
+        title: 'Vidaai',
         time: 'evening',
       },
     ],
@@ -64,8 +64,11 @@ export const CONTENT = {
     heading: 'VENUE',
     name: 'Taj Khema',
     address: 'Near Taj Mahal, Dharmapuri Forest Colony, Tajganj, Agra',
-    mapEmbedUrl: '' as string,
-    mapUrl: '' as string,
+    parkingHeading: 'PARKING & DIRECTIONS',
+    parkingNote: 'Venue is Taj Khema · Directions below lead to the guest parking area',
+    mapEmbedUrl:
+      'https://maps.google.com/maps?q=I+LOVE+AGRA+photo+point,+Agra+-+Bah+Rd,+Basai+Khurd,+Tajganj,+Agra,+Uttar+Pradesh+282006&output=embed' as string,
+    mapUrl: 'https://maps.app.goo.gl/ZNfi2ZFKf5ipQh7W7' as string,
   },
   welcome: {
     heading: 'EAGER TO WELCOME YOU',

@@ -177,7 +177,7 @@ export function Scene6Date() {
   );
 
   return (
-    <section ref={sectionRef} className="s6-scene plate-9-16" aria-label="Wedding Date and Countdown">
+    <section ref={sectionRef} className="s6-scene plate-9-16 melt-both" aria-label="Wedding Date and Countdown">
       {/* Painted inlaid Makrana marble background keeping 9:16 ratio */}
       <img
         src="/assets/scenes/s6-marble-inlay.webp"

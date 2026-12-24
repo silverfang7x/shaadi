@@ -4,11 +4,11 @@ import { DEFAULT_SCRUB, gsap, prefersReducedMotion, useGSAP } from '../motion/gs
 const BLOSSOM_STOPS = [0.08, 0.21, 0.34, 0.48, 0.61, 0.74, 0.86, 0.96];
 
 /**
- * Reserved 28px left-gutter Mughal inlay vine.
- * Continuous antique-gold stem draws downward with page scroll (scrub: 0.8);
- * each of the 8 pointed lotus blossoms opens quietly when its scene arrives.
+ * Symmetrical floating pietra dura SVG inlay vine overlay for left & right edges.
+ * Draws smoothly downward with page scroll (scrub: 0.8); each of the 8 pointed
+ * lotus blossoms opens quietly when its scene arrives. Zero layout gutter width.
  */
-export function GutterVine() {
+export function GutterVine({ side = 'left' }: { side?: 'left' | 'right' }) {
   const ref = useRef<HTMLDivElement>(null);
   const stemRef = useRef<SVGPathElement>(null);
 
@@ -62,7 +62,7 @@ export function GutterVine() {
   );
 
   return (
-    <div ref={ref} className="gutter-vine" aria-hidden="true">
+    <div ref={ref} className={`gutter-vine gutter-vine--${side}`} aria-hidden="true">
       <svg viewBox="0 0 28 800" preserveAspectRatio="none" fill="none">
         <path
           ref={stemRef}

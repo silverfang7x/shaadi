@@ -10,7 +10,7 @@
   min-height: 100svh;
   background-color: #f7f2e7;
   color: #1f4a48;
-  padding: 58px calc(10% + 24px) 58px;
+  padding: 58px calc(10% + 28px) 58px calc(10% + 20px);
   display: grid;
   align-items: center;
   overflow: hidden;
@@ -53,6 +53,8 @@
   text-align: center;
   display: flex;
   flex-direction: column;
+  align-items: center;
+  padding-top: 10px;
   gap: 2px;
 }
 
@@ -150,6 +152,7 @@
 
 .s7-event-copy {
   min-width: 0;
+  padding-right: 10px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;

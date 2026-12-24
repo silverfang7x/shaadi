@@ -3,14 +3,12 @@
    GPU-only transforms, opacity, mask-position, stroke-dashoffset.
    ===================================================================== */
 
-/* ---- S1 HERO (sticky 160svh track) ---- */
+/* ---- S1 HERO (sticky 160svh track, full width flush left: 0) ---- */
 .s1-track {
   position: relative;
   width: 100%;
   height: 160svh;
-  margin-left: -28px;
-  /* Hero fills full column width seamlessly */
-  width: calc(100% + 28px);
+  margin-left: 0;
 }
 
 .s1-sticky {
@@ -354,7 +352,7 @@
 .hero-scroll-cue {
   position: absolute;
   left: 50%;
-  bottom: 112px;
+  bottom: 142px;
   transform: translateX(-50%);
   z-index: 8;
   margin-top: 0;
@@ -403,12 +401,35 @@
   animation-delay: -2.4s;
 }
 
-/* ---- S2 INVOCATION (warm ivory, canopy + jharokha arch + lotus band) ---- */
+/* ---- S2 INVOCATION (reuses ornate rose-and-lotus pavilion arch background) ---- */
 .s2-track {
   position: relative;
   width: 100%;
   height: auto;
   background-color: #f7f2e7;
+}
+
+.s2-pavilion-scene {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background-color: #f7f2e7;
+}
+
+.s2-pavilion-safe {
+  position: absolute;
+  left: 16%;
+  right: 16%;
+  top: 28%;
+  bottom: 20%;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 12px 10px;
+  text-align: center;
 }
 
 .s2-sticky {
@@ -633,8 +654,8 @@
 .s3-inner {
   position: relative;
   z-index: 4;
-  max-width: min(100%, 340px);
-  padding: 0 52px 34px;
+  max-width: min(100%, 308px);
+  padding: 0 60px 36px;
   margin-top: -12px;
   display: flex;
   flex-direction: column;

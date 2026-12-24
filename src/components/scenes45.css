@@ -81,42 +81,56 @@
   text-wrap: balance;
 }
 
-.s4-line--spaced {
-  margin-top: 16px;
-}
-
-.s4-invitation-strip {
-  background-color: #f7f2e7;
-  padding: 28px 36px 36px;
+.s4-family-block {
   display: flex;
   flex-direction: column;
   align-items: center;
-  text-align: center;
-  gap: 14px;
+  gap: 0.6cqw;
+  margin-top: 2cqw;
 }
 
-.s4-invitation-kalash {
-  width: 108px;
-  height: auto;
-  display: block;
-  pointer-events: none;
-}
-
-.s4-invitation-copy {
+.s4-relation {
   font-family: var(--font-body);
-  font-size: 16.5px;
-  line-height: 1.72;
-  color: #1f4a48;
-  max-width: 318px;
-  text-wrap: balance;
-}
-
-.s4-residence {
-  font-family: var(--font-body);
-  font-size: max(15px, 3.8cqw);
+  font-size: max(13px, 3.3cqw);
   font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  color: #9a7835;
+  line-height: 1.25;
+}
+
+.s4-elders {
+  font-family: var(--font-body);
+  font-size: clamp(13.5px, 3.45cqw, 15.5px);
+  font-weight: 400;
+  line-height: 1.44;
   color: #1f4a48;
-  margin-top: 1cqw;
+  text-align: center;
+}
+
+.s4-nowrap {
+  white-space: nowrap;
+}
+
+.s4-ganesh-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 2.6cqw;
+  opacity: 0.84;
+}
+
+.s4-ganesh-hairline {
+  width: 28px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #a8843f, transparent);
+}
+
+.s4-ganesh-svg {
+  width: 40px;
+  height: 40px;
+  display: block;
 }
 
 /* ---- S5 JAIMALA (sticky 130svh) ---- */

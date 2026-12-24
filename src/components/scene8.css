@@ -1,89 +1,188 @@
 /* =====================================================================
-   S8: VENUE — BRIGHT DAYTIME TAJ, IVORY INFO & CARVED ARCH GOOGLE MAP
+   S8: VENUE & PARKING — 3-ZONE DAYTIME TAJ LAKE SCENE
+   1. Top Zone: Open sky above dome (VENUE, Taj Khema, address)
+   2. Middle Zone: Unobstructed sunlit Taj Mahal architecture
+   3. Lower Zone: Over reflecting pool (parking note, frosted map, CTA)
    ===================================================================== */
 
 .s8-scene {
   position: relative;
   width: 100%;
-  background-color: #f7f2e7;
+  aspect-ratio: 9 / 17.5;
+  min-height: 760px;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
   text-align: center;
+  background-color: #f7f2e7;
 }
 
-.s8-plate {
-  position: relative;
-  width: 100%;
-}
-
-.s8-bottom-ivory-fade {
+.s8-bg-img {
   position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Very soft top-down ivory mist behind open-sky venue title */
+.s8-sky-scrim {
+  position: absolute;
+  top: 0;
   left: 0;
   right: 0;
-  bottom: 0;
-  height: 22%;
-  background: linear-gradient(180deg, rgba(247, 242, 231, 0) 0%, #f7f2e7 100%);
+  height: 30%;
+  background: linear-gradient(
+    180deg,
+    rgba(247, 242, 231, 0.72) 0%,
+    rgba(247, 242, 231, 0.36) 55%,
+    rgba(247, 242, 231, 0) 100%
+  );
   pointer-events: none;
   z-index: 1;
 }
 
-.s8-ivory-body {
+/* Soft translucent ivory mist behind lower-pool parking & map controls */
+.s8-water-scrim {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 46%;
+  background: linear-gradient(
+    180deg,
+    rgba(247, 242, 231, 0) 0%,
+    rgba(247, 242, 231, 0.62) 26%,
+    rgba(247, 242, 231, 0.84) 76%,
+    rgba(247, 242, 231, 0.92) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* 1. TOP ZONE — Open sky above the Taj Mahal spire/dome */
+.s8-zone-top {
   position: relative;
   z-index: 2;
-  padding: 6px 32px 44px;
-  background-color: #f7f2e7;
+  padding: 28px 34px 10px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
-  color: #1f4a48;
+  gap: 5px;
 }
 
 .s8-eyebrow {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: 15px;
-  letter-spacing: 0.22em;
+  font-size: max(15px, 3.8vw);
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: #a8843f;
+  color: #1f4a48;
+  line-height: 1.2;
 }
 
 .s8-venue-name {
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: clamp(28px, 8.8vw, 38px);
-  letter-spacing: 0.05em;
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: clamp(2.65rem, 11.8vw, 3.35rem);
+  letter-spacing: 0.01em;
   line-height: 1.08;
+  padding: 0.04em 0.16em 0.06em;
   color: #1f4a48;
 }
 
 .s8-address {
   font-family: var(--font-body);
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 400;
-  line-height: 1.55;
+  line-height: 1.48;
   color: #1f4a48;
-  max-width: 300px;
+  max-width: 296px;
   text-wrap: balance;
 }
 
-/* Carved Mughal arch window framing the mini Google Map */
-.s8-map-arch-frame {
-  width: min(100%, 272px);
-  margin: 8px auto 4px;
-  padding: 8px 8px 10px;
-  background: linear-gradient(160deg, #fffdf8 0%, #f7f2e7 68%, #e9e0cf 100%);
-  border-radius: 148px 148px 8px 8px;
-  border: 1px solid rgba(168, 132, 63, 0.8);
-  box-shadow: 0 10px 28px rgba(31, 74, 72, 0.12);
+/* 2. MIDDLE ZONE — Keeps Taj Mahal completely unobstructed */
+.s8-zone-middle {
+  flex: 1 1 auto;
+  min-height: 180px;
+  pointer-events: none;
 }
 
-.s8-map-arch-inner {
+/* 3. LOWER ZONE — Parking note, frosted map & high-contrast directions button */
+.s8-zone-bottom {
+  position: relative;
+  z-index: 2;
+  padding: 16px 30px 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.s8-parking-plaque {
+  width: min(100%, 296px);
+  padding: 10px 18px;
+  margin-bottom: 6px;
+  background: linear-gradient(135deg, rgba(255, 252, 245, 0.52), rgba(247, 242, 231, 0.30));
+  -webkit-backdrop-filter: blur(10px) saturate(1.15);
+  backdrop-filter: blur(10px) saturate(1.15);
+  border: 1px solid rgba(168, 132, 63, 0.40);
+  border-radius: 12px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    0 8px 24px rgba(31, 74, 72, 0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.s8-parking-label {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #7a591e;
+  text-shadow: 0 1px 6px rgba(247, 242, 231, 0.85);
+}
+
+.s8-parking-note {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.42;
+  color: #143634;
+  text-shadow: 0 1px 6px rgba(247, 242, 231, 0.85);
+  text-wrap: balance;
+}
+
+/* Transparent glass double-hairline frame around the mini Google Map */
+.s8-map-frame {
+  width: min(100%, 296px);
+  margin: 4px auto 6px;
+  padding: 5px;
+  background: transparent;
+  border-radius: 26px 26px 10px 10px;
+  border: 1px solid rgba(168, 132, 63, 0.72);
+  box-shadow: 0 8px 24px rgba(31, 74, 72, 0.10);
+}
+
+.s8-map-inner {
   position: relative;
   width: 100%;
-  aspect-ratio: 1 / 0.96;
-  border-radius: 140px 140px 4px 4px;
+  aspect-ratio: 16 / 10;
+  border-radius: 20px 20px 6px 6px;
   overflow: hidden;
   border: 1px solid rgba(168, 132, 63, 0.48);
-  background-color: #e6efe9;
+  background: transparent;
 }
 
 .s8-map-iframe {
@@ -93,40 +192,90 @@
   display: block;
 }
 
+/* Matching translucent warm frosted-glass cover fading smoothly on tap */
 .s8-explore-cover {
   position: absolute;
   inset: 0;
   border: 0;
-  background: rgba(31, 74, 72, 0.28);
-  color: #f7f2e7;
-  font-family: var(--font-body);
-  font-size: 16px;
-  font-style: italic;
+  background: linear-gradient(145deg, rgba(255, 252, 245, 0.54), rgba(247, 242, 231, 0.36));
+  -webkit-backdrop-filter: blur(7px) saturate(1.1);
+  backdrop-filter: blur(7px) saturate(1.1);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.70);
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 6px;
+  padding: 12px;
   cursor: pointer;
+  opacity: 1;
+  transition: opacity 0.35s ease;
 }
 
-.s8-maps-btn {
-  margin-top: 6px;
+.s8-explore-cover.is-unlocked {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.s8-cover-title {
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 500;
+  color: #143634;
+  text-shadow: 0 1px 8px rgba(247, 242, 231, 0.9);
+}
+
+.s8-explore-pill {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: 15px;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #f7f2e7;
+  background: #1f4a48;
+  border: 1px solid #a8843f;
+  padding: 6px 16px;
+  border-radius: 999px;
+}
+
+.s8-lock-pill {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 4;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  color: #1f4a48;
+  background: rgba(247, 242, 231, 0.94);
+  border: 1px solid #a8843f;
+  border-radius: 999px;
+  padding: 4px 10px;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(31, 74, 72, 0.18);
+}
+
+/* Primary Directions button: solid deep pool teal, warm marble text, gold border */
+.s8-maps-btn {
+  margin-top: 4px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 14px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #1f4a48;
-  background: transparent;
+  color: #f7f2e7;
+  background: #1f4a48;
   border: 1px solid #a8843f;
   padding: 12px 24px;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  box-shadow: 0 6px 18px rgba(31, 74, 72, 0.22);
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 .s8-maps-btn:hover,
 .s8-maps-btn:focus-visible {
-  background: #1f4a48;
-  color: #f7f2e7;
+  background: #163634;
+  color: #fffdf8;
   outline: none;
 }
