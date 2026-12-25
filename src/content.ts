@@ -51,7 +51,7 @@ export const CONTENT = {
       },
       {
         title: 'Vidaai',
-        time: 'evening',
+        time: '5:30 PM',
       },
     ],
   },
