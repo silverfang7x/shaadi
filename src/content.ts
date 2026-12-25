@@ -25,25 +25,20 @@ export const CONTENT = {
     name: 'Tashika Pandey',
     firstName: 'Tashika',
     lineage: [
-      'Granddaughter of Smt. Mithlesh Sharma &\nLate\u00A0Shri Ramprakash Sharma',
+      'Grand Daughter of Smt. Mithlesh Sharma &\nLate\u00A0Shri Ramprakash Sharma',
       'Daughter of Smt. Rajni Sharma &\nLate\u00A0Shri Ravindra Sharma',
     ],
-    residence: 'Resident of Lohamandi, Agra',
   },
   groom: {
     label: 'Groom',
     name: 'Kaushal Tiwari',
     firstName: 'Kaushal',
     lineage: [
-      'Grandson of Late\u00A0Smt. Sushila Devi &\nLate\u00A0Shri Kameshwar Prasad Tiwari',
+      'Grand Son of Late\u00A0Smt. Sushila Devi &\nLate\u00A0Shri Kameshwar Prasad Tiwari',
       'Son of Smt. Pratibha Tiwari &\nShri Anil Tiwari',
     ],
-    residence: 'Resident of Shahganj, Agra',
   },
-  invitation:
-    'You are cordially invited to the joyous occasion of their wedding. Kindly grace us with your presence, bless the bride and groom, and oblige us.',
   programme: {
-    heading: 'AUSPICIOUS PROGRAMME',
     date: 'Monday, 18 January 2027',
     events: [
       {
@@ -64,39 +59,32 @@ export const CONTENT = {
     heading: 'VENUE',
     name: 'Taj Khema',
     address: 'Near Taj Mahal, Dharmapuri Forest Colony, Tajganj, Agra',
-    parkingHeading: 'PARKING & DIRECTIONS',
-    parkingNote: 'Venue is Taj Khema · Directions below lead to the guest parking area',
+    parkingHeading: 'ARRIVAL & PARKING',
+    parkingSteps: [
+      {
+        label: 'Park Your Vehicle',
+        body: 'Please park first at the designated parking near I Love Agra Viewpoint (follow the map & directions button below).',
+      },
+      {
+        label: 'Golf Cart to Venue',
+        body: 'Complimentary golf carts will be waiting at the parking area to take you directly to the Taj Khema entrance gate.',
+      },
+    ],
+    assistanceHeading: 'NEED ASSISTANCE?',
+    assistanceSubtext: 'For help with directions, parking, or golf cart transfers, call:',
+    assistancePhones: [
+      { label: '63984 82241', href: 'tel:+916398482241' },
+      { label: '97192 44222', href: 'tel:+919719244222' },
+    ],
     mapEmbedUrl:
       'https://maps.google.com/maps?q=I+LOVE+AGRA+photo+point,+Agra+-+Bah+Rd,+Basai+Khurd,+Tajganj,+Agra,+Uttar+Pradesh+282006&output=embed' as string,
     mapUrl: 'https://maps.app.goo.gl/ZNfi2ZFKf5ipQh7W7' as string,
   },
-  welcome: {
-    heading: 'EAGER TO WELCOME YOU',
-    hosts: [
-      'Rekha Sharma & Sandeep Sharma',
-      'Ashwani Sharma & Charul Sharma',
-      'Siddharth Sharma & Preeti Sharma',
-      'Abhimanyu Sharma',
-      'Shekhar Pandey & Aarti Pandey',
-    ],
+  signOff: 'With warm regards,',
+  familySignOff: 'Sharma Family',
+  creatorFooter: {
+    prompt: 'Want a custom digital wedding invitation like this?',
+    email: 'suryanshpandey603@gmail.com',
+    phone: '+91 63984 82241',
   },
-  awaiting: {
-    heading: 'AWAITING YOUR PRESENCE',
-    text: 'Suryansh Pandey, Yashika Pandey, Anshita Pandey, and the entire Sharma family',
-  },
-  childrensWish: {
-    heading: "CHILDREN'S WISH",
-    names: '(Yug, Saransh and Rushika)',
-    lines: [
-      "Don't forget the wedding date,",
-      'do come walking through our gate.',
-      "At our Didi's wedding day,",
-      'for you we all will wait!',
-    ],
-  },
-  specialRequest: {
-    heading: 'SPECIAL REQUEST',
-    text: 'Our eyes are waiting, our hearts are eager. Honour our invitation and do join us.',
-  },
-  signOff: 'With warm regards, You and Us',
 } as const;

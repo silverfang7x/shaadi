@@ -374,7 +374,9 @@
 /* Graceful compact warm ivory closing panel BELOW the pond */
 .s11-closing-ivory {
   width: 100%;
-  padding: 20px 28px 36px;
+  height: auto;
+  overflow: visible;
+  padding: 20px 28px 46px;
   background-color: #f7f2e7;
   color: #1f4a48;
   display: flex;
@@ -454,6 +456,60 @@
   background: #1f4a48;
   color: #f7f2e7;
   outline: none;
+}
+
+/* Understated boutique studio signature footer */
+.s11-creator-footer {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  margin-top: 44px;
+  padding-top: 0;
+  padding-bottom: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.s11-creator-rule {
+  width: 64px;
+  height: 1px;
+  margin-bottom: 8px;
+  background: linear-gradient(90deg, transparent, rgba(168, 132, 63, 0.78), transparent);
+}
+
+.s11-creator-prompt {
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-style: italic;
+  letter-spacing: 0.02em;
+  color: #6e624d;
+  line-height: 1.45;
+}
+
+.s11-creator-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.s11-creator-link {
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #1f4a48;
+  text-decoration: underline;
+  text-decoration-color: rgba(168, 132, 63, 0.65);
+  text-underline-offset: 2px;
+}
+
+.s11-creator-sep {
+  font-size: 11px;
+  color: #a8843f;
 }
 
 @media (max-height: 680px),

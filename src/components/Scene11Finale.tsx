@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { CONTENT } from '../content';
 import { gsap, prefersReducedMotion } from '../motion/gsapSetup';
 
 interface FloatingDiya {
@@ -298,12 +299,33 @@ export function Scene11Finale({ onWatchAgain }: { onWatchAgain: () => void }) {
 
       {/* Graceful compact closing sign-off below the pond */}
       <div className="s11-closing-ivory">
-        <p className="s11-signoff">With warm regards,</p>
-        <p className="s11-names">Sharma Family</p>
+        <p className="s11-signoff">{CONTENT.signOff}</p>
+        <p className="s11-names">{CONTENT.familySignOff}</p>
 
         <button type="button" className="s11-replay-btn" onClick={onWatchAgain}>
           Watch again
         </button>
+
+        {/* Understated boutique creator credit footer */}
+        <footer className="s11-creator-footer">
+          <div className="s11-creator-rule" aria-hidden="true" />
+          <p className="s11-creator-prompt">{CONTENT.creatorFooter.prompt}</p>
+          <div className="s11-creator-links">
+            <a
+              className="s11-creator-link"
+              href={`mailto:${CONTENT.creatorFooter.email}`}
+            >
+              {CONTENT.creatorFooter.email}
+            </a>
+            <span className="s11-creator-sep" aria-hidden="true">·</span>
+            <a
+              className="s11-creator-link"
+              href={`tel:${CONTENT.creatorFooter.phone.replace(/\s+/g, '')}`}
+            >
+              {CONTENT.creatorFooter.phone}
+            </a>
+          </div>
+        </footer>
       </div>
     </section>
   );

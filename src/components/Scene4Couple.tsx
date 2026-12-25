@@ -115,7 +115,7 @@ export function Scene4Couple() {
           <h2 className="s4-name s4-reveal-line">{CONTENT.bride.name}</h2>
 
           <div className="s4-family-block s4-reveal-line">
-            <p className="s4-relation">Granddaughter of</p>
+            <p className="s4-relation">Grand Daughter of</p>
             <p className="s4-elders">
               Smt. Mithlesh Sharma &amp;
               <br />
@@ -151,7 +151,7 @@ export function Scene4Couple() {
           <h2 className="s4-name s4-reveal-line">{CONTENT.groom.name}</h2>
 
           <div className="s4-family-block s4-reveal-line">
-            <p className="s4-relation">Grandson of</p>
+            <p className="s4-relation">Grand Son of</p>
             <p className="s4-elders">
               Late{'\u00A0'}Smt. Sushila Devi &amp;
               <br />

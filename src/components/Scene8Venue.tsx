@@ -15,6 +15,20 @@ function PinIcon() {
   );
 }
 
+function PhoneIcon() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path
+        d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24c1.12.37 2.33.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.27.2 2.48.57 3.6a1 1 0 0 1-.25 1l-2.22 2.2Z"
+        stroke="#A8843F"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 /**
  * S8 — Redesigned Venue & Guest Parking section (3 clear vertical zones):
  * - TOP ZONE: Open pale sky ABOVE the Taj dome (VENUE, Taj Khema, address)
@@ -53,7 +67,13 @@ export function Scene8Venue() {
       <div className="s8-zone-bottom">
         <div className="s8-parking-plaque">
           <p className="s8-parking-label">{CONTENT.venue.parkingHeading}</p>
-          <p className="s8-parking-note">{CONTENT.venue.parkingNote}</p>
+          {CONTENT.venue.parkingSteps.map((step, i) => (
+            <div key={step.label} className="s8-parking-block">
+              {i > 0 && <span className="s8-parking-divider" aria-hidden="true" />}
+              <p className="s8-parking-subheading">{step.label}</p>
+              <p className="s8-parking-note">{step.body}</p>
+            </div>
+          ))}
         </div>
 
         <div className="s8-map-frame">
@@ -99,6 +119,20 @@ export function Scene8Venue() {
         >
           GET DIRECTIONS TO PARKING
         </a>
+
+        {/* Matching translucent frosted-glass assistance box */}
+        <div className="s8-assist-strip">
+          <p className="s8-assist-label">{CONTENT.venue.assistanceHeading}</p>
+          <p className="s8-assist-subtext">{CONTENT.venue.assistanceSubtext}</p>
+          <div className="s8-assist-phones">
+            {CONTENT.venue.assistancePhones.map((ph) => (
+              <a key={ph.href} className="s8-assist-link" href={ph.href}>
+                <PhoneIcon />
+                <span>{ph.label}</span>
+              </a>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );

@@ -402,13 +402,18 @@
   align-items: center;
   justify-content: center;
   gap: 0;
+  margin-top: 2px;
 }
 
 .gate-medallion-name {
   font-family: var(--font-script);
   font-size: clamp(1.86rem, 7.6vw, 2.12rem);
-  line-height: 1.02;
+  line-height: 0.98;
   color: #1f4a48;
+}
+
+.gate-medallion-name:last-child {
+  margin-top: 6px;
 }
 
 .gate-medallion-amp {
@@ -417,7 +422,7 @@
   font-weight: 500;
   line-height: 1;
   color: #a8843f;
-  margin: 4px 0 3px;
+  margin: 0 0 2px;
 }
 
 .gate-medallion-rule-wrap {
